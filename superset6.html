@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Travail Superset</title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #eef2f7;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      padding: 25px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .definition {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      padding: 18px;
+      border-radius: 10px;
+      border-left: 6px solid #2a5298;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      font-size: 15px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px auto;
+      max-width: 1100px;
+    }
+
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 350px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e3c72;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      color: #1e3c72;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #b0c4de;
+      background: #f7faff;
+      font-size: 15px;
+    }
+
+    .slider-container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .slider-value {
+      font-weight: bold;
+      color: #1e3c72;
+    }
+
+    button {
+      display: block;
+      margin: 25px auto;
+      padding: 14px 40px;
+      font-size: 18px;
+      background: #2a5298;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background: #1e3c72;
+      transform: scale(1.05);
+    }
+
+    table {
+      width: 95%;
+      max-width: 900px;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      font-size: 14px;
+    }
+
+    th {
+      background: #2a5298;
+      color: white;
+      padding: 12px;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e3e8ef;
+      text-align: center;
+    }
+
+    tr:nth-child(even) td {
+      background: #f5f8fc;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 24px;
+      }
+
+      .card {
+        width: 95%;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      td, th {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Travail Superset</h1>
+</header>
+
+<div class="definition">
+  <strong>Definition simple :</strong><br>
+  Le travail en superset consiste a enchainer deux exercices sans pause. Cela permet de gagner du temps et d augmenter l intensite de la seance.
+</div>
+
+<div class="container">
+
+  <!-- EXERCICE 1 -->
+  <div class="card">
+    <h2>Exercice 1</h2>
+
+    <label>Repetition maximale (1RM)</label>
+    <input type="number" id="rm1" value="0" min="0">
+
+    <label>Utilisez vous une barre en fer ?</label>
+    <select id="barre1">
+      <option value="non">Non</option>
+      <option value="oui">Oui</option>
+    </select>
+
+    <div id="barre1-poids-container" class="hidden">
+      <label>Poids de la barre</label>
+      <select id="barre1-poids">
+        <option value="2">2 kg</option>
+        <option value="6">6 kg</option>
+        <option value="8">8 kg</option>
+        <option value="9">9 kg</option>
+        <option value="11">11 kg</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- EXERCICE 2 -->
+  <div class="card">
+    <h2>Exercice 2</h2>
+
+    <label>Repetition maximale (1RM)</label>
+    <input type="number" id="rm2" value="0" min="0">
+
+    <label>Utilisez vous une barre en fer ?</label>
+    <select id="barre2">
+      <option value="non">Non</option>
+      <option value="oui">Oui</option>
+    </select>
+
+    <div id="barre2-poids-container" class="hidden">
+      <label>Poids de la barre</label>
+      <select id="barre2-poids">
+        <option value="2">2 kg</option>
+        <option value="6">6 kg</option>
+        <option value="8">8 kg</option>
+        <option value="9">9 kg</option>
+        <option value="11">11 kg</option>
+      </select>
+    </div>
+  </div>
+
+</div>
+
+<div class="slider-container">
+  <label>Pourcentage de charge</label>
+  <input type="range" id="pourcentage" min="50" max="100" step="5" value="50">
+  <span class="slider-value" id="pourcentage-value">50%</span>
+
+  <label>Programme d entrainement</label>
+  <select id="programme">
+    <option value="tonification">Tonification / Endurance</option>
+    <option value="volume">Volume / Explosivite</option>
+    <option value="force">Force</option>
+  </select>
+</div>
+
+<button id="calculer">Calculer le programme</button>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>Exercice 1</th>
+      <th>Exercice 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Repetition maximale</th>
+      <td id="recap-rm1">-</td>
+      <td id="recap-rm2">-</td>
+    </tr>
+    <tr>
+      <th>Pourcentage</th>
+      <td id="recap-pourcentage1">-</td>
+      <td id="recap-pourcentage2">-</td>
+    </tr>
+    <tr>
+      <th>Poids de la barre</th>
+      <td id="recap-barre1">-</td>
+      <td id="recap-barre2">-</td>
+    </tr>
+    <tr>
+      <th>Charge a soulever</th>
+      <td id="recap-charge1">-</td>
+      <td id="recap-charge2">-</td>
+    </tr>
+    <tr>
+      <th>Poids total a ajouter</th>
+      <td id="recap-total1">-</td>
+      <td id="recap-total2">-</td>
+    </tr>
+    <tr>
+      <th>Poids a ajouter (chaque cote)</th>
+      <td id="recap-disques1">-</td>
+      <td id="recap-disques2">-</td>
+    </tr>
+
+    <!-- LIGNE FUSIONNEE -->
+    <tr>
+      <th colspan="3">Temps de recuperation apres avoir enchainer les deux exercices</th>
+    </tr>
+    <tr>
+      <td colspan="3" id="recap-recup">-</td>
+    </tr>
+
+  </tbody>
+</table>
+
+<script>
+  document.getElementById("barre1").addEventListener("change", () => {
+    document.getElementById("barre1-poids-container").classList.toggle("hidden",
+      document.getElementById("barre1").value !== "oui");
+  });
+
+  document.getElementById("barre2").addEventListener("change", () => {
+    document.getElementById("barre2-poids-container").classList.toggle("hidden",
+      document.getElementById("barre2").value !== "oui");
+  });
+
+  const slider = document.getElementById("pourcentage");
+  const sliderValue = document.getElementById("pourcentage-value");
+  slider.addEventListener("input", () => {
+    sliderValue.textContent = slider.value + "%";
+  });
+
+  function calculerDisquesParCote(poids) {
+    const disques = [10, 5, 3, 2.5, 2, 1, 0.5];
+    let reste = poids;
+    const resultat = [];
+
+    for (let d of disques) {
+      let nb = Math.floor(reste / d);
+      if (nb > 0) {
+        resultat.push(nb + " x " + d + " kg");
+        reste -= nb * d;
+      }
+    }
+
+    if (resultat.length === 0) return "Aucun disque";
+    return resultat.join(", ");
+  }
+
+  document.getElementById("calculer").addEventListener("click", () => {
+
+    const rm1 = Math.round(parseFloat(document.getElementById("rm1").value) || 0);
+    const rm2 = Math.round(parseFloat(document.getElementById("rm2").value) || 0);
+    const pourcentage = parseInt(slider.value);
+
+    const programme = document.getElementById("programme").value;
+
+    const barre1 = document.getElementById("barre1").value === "oui";
+    const barre2 = document.getElementById("barre2").value === "oui";
+
+    const barre1Poids = barre1 ? parseInt(document.getElementById("barre1-poids").value) : 0;
+    const barre2Poids = barre2 ? parseInt(document.getElementById("barre2-poids").value) : 0;
+
+    const charge1 = Math.round(rm1 * (pourcentage / 100));
+    const charge2 = Math.round(rm2 * (pourcentage / 100));
+
+    const ajouter1 = Math.max(0, charge1 - barre1Poids);
+    const ajouter2 = Math.max(0, charge2 - barre2Poids);
+
+    document.getElementById("recap-rm1").textContent = rm1 + " kg";
+    document.getElementById("recap-rm2").textContent = rm2 + " kg";
+
+    document.getElementById("recap-pourcentage1").textContent = pourcentage + "%";
+    document.getElementById("recap-pourcentage2").textContent = pourcentage + "%";
+
+    document.getElementById("recap-barre1").textContent = barre1 ? barre1Poids + " kg" : "Aucune barre";
+    document.getElementById("recap-barre2").textContent = barre2 ? barre2Poids + " kg" : "Aucune barre";
+
+    document.getElementById("recap-charge1").textContent = charge1 + " kg";
+    document.getElementById("recap-charge2").textContent = charge2 + " kg";
+
+    document.getElementById("recap-total1").textContent = ajouter1 + " kg";
+    document.getElementById("recap-total2").textContent = ajouter2 + " kg";
+
+    // Disques par cote
+    if (barre1) {
+      const parCote1 = ajouter1 / 2;
+      document.getElementById("recap-disques1").textContent =
+        "2 x " + parCote1 + " kg : 2 x (" + calculerDisquesParCote(parCote1) + ")";
+    } else {
+      document.getElementById("recap-disques1").textContent = "-";
+    }
+
+    if (barre2) {
+      const parCote2 = ajouter2 / 2;
+      document.getElementById("recap-disques2").textContent =
+        "2 x " + parCote2 + " kg : 2 x (" + calculerDisquesParCote(parCote2) + ")";
+    } else {
+      document.getElementById("recap-disques2").textContent = "-";
+    }
+
+    // Temps de recuperation
+    let recup = "-";
+    if (programme === "tonification") recup = "45 secondes";
+    if (programme === "volume") recup = "1 minute 30 secondes";
+    if (programme === "force") recup = "2 minutes";
+
+    document.getElementById("recap-recup").textContent = recup;
+  });
+</script>
+
+</body>
+</html>
